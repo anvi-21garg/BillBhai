@@ -6,6 +6,7 @@ from typing import Any
 from dotenv import load_dotenv
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from supabase import Client, create_client
 from google import genai
@@ -350,3 +351,7 @@ def save_items(resource: str, body: SyncRequest):
         raise
     except Exception as exc:
         raise HTTPException(502, f"Could not save {resource} to Supabase: {exc}")
+
+# Keep this mount after the API routes so requests to /api/* reach FastAPI
+# endpoints first, while / and asset URLs serve the website from public/.
+app.mount("/", StaticFiles(directory=os.path.join(os.path.dirname(__file__), "public"), html=True), name="frontend")
