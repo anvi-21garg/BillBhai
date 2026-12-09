@@ -350,3 +350,9 @@ def save_items(resource: str, body: SyncRequest):
         raise
     except Exception as exc:
         raise HTTPException(502, f"Could not save {resource} to Supabase: {exc}")
+
+app.mount(
+    "/",
+    StaticFiles(directory=os.path.join(os.path.dirname(__file__), "public"), html=True),
+    name="frontend",
+)
