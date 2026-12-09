@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "BillBhai Amazon Price Buddy",
+  "version": "1.0.0",
+  "description": "Track an Amazon product in BillBhai and flag a price drop when you visit it again.",
+  "permissions": [
+    "activeTab",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.amazon.in/*",
+    "https://www.amazon.com/*",
+    "http://127.0.0.1:8000/*"
+  ],
+  "action": {
+    "default_title": "Track with BillBhai",
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.amazon.in/*",
+        "https://www.amazon.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
